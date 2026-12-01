@@ -88,12 +88,16 @@ export async function getPublicResume(): Promise<PublicResume> {
     // Fallback to bundled PDF when DB is not yet configured
   }
 
+  const defaultDriveUrl =
+    "https://drive.google.com/file/d/1-bIe7T-qsrvUkC18i4O6Sw7ZXZu-hfkv/view?usp=drive_link";
+  const normalizedDefault = normalizeGoogleDriveUrls(defaultDriveUrl);
+
   return {
-    driveUrl: "/resume/Myresume.pdf",
-    downloadUrl: "/resume/Myresume.pdf",
-    previewUrl: "/resume/Myresume.pdf",
+    driveUrl: normalizedDefault.originalUrl,
+    downloadUrl: normalizedDefault.downloadUrl,
+    previewUrl: normalizedDefault.previewUrl,
     label: "Download Resume",
-    isExternalDrive: false,
+    isExternalDrive: true,
   };
 }
 

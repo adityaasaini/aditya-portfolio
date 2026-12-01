@@ -61,7 +61,8 @@ export function getMemoryStore(): MemoryStore {
       })),
       nextProjectId: FALLBACK_PROJECTS.length + 1,
       resume: {
-        driveUrl: "",
+        driveUrl:
+          "https://drive.google.com/file/d/1-bIe7T-qsrvUkC18i4O6Sw7ZXZu-hfkv/view?usp=drive_link",
         label: "Download Resume",
         updatedAt: null,
       },
