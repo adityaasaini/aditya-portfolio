@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model Project {
+  id           Int      @id @default(autoincrement())
+  title        String
+  description  String   @db.Text
+  imageUrl     String?  @db.Text
+  technologies String[] @default([])
+  githubUrl    String?  @db.Text
+  liveDemoUrl  String?  @db.Text
+  featured     Boolean  @default(false)
+  published    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model ResumeSetting {
+  id        Int      @id @default(1)
+  driveUrl  String   @db.Text
+  label     String   @default("Download Resume")
+  updatedAt DateTime @updatedAt
+
+  @@map("resume_settings")
+}
+
+model ProfileSetting {
+  id                Int      @id @default(1)
+  fullName          String
+  headline          String
+  heroTagline       String   @db.Text
+  whoAmITitle       String
+  whoAmIDescription String   @db.Text
+  aboutSummary      String   @db.Text
+  aboutDetails      String   @db.Text
+  email             String
+  phone             String
+  location          String
+  availabilityText  String
+  githubUrl         String
+  linkedinUrl       String
+  updatedAt         DateTime @updatedAt
+
+  @@map("profile_settings")
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
